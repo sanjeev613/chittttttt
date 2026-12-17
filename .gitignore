@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.env
+.encryption.key
+backend/storage/generated/
+backend/storage/originals/
+backend/storage/backups/
+
+# Frontend
+frontend/node_modules/
+.vercel/

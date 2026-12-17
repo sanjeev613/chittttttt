@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: chitposter-ai
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chitposter-db
+          property: connectionString
+
+databases:
+  - name: chitposter-db
+    plan: starter
